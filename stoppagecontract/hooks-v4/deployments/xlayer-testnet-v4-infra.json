@@ -1,0 +1,11 @@
+{
+  "network": "xlayer-testnet",
+  "chainId": "1952",
+  "deployer": "0x6D21167d874C842386e8c484519B5ddBBaB87b43",
+  "contracts": {
+    "permit2": "0x3191Fc1E303EF4e12a7DE5f5d2e8d53A0660c5b9",
+    "poolManager": "0x2c5c4B60eb51163876F79D34ED75daAF95660D88",
+    "positionManager": "0x62983D98BC86E5Bc9fA572AFDa268FB559e826E4",
+    "swapRouter": "0x7E54c61dCf6E9DC038AFC55f0AEeb9023eB6109d"
+  }
+}

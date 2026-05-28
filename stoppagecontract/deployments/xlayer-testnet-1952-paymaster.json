@@ -1,0 +1,7 @@
+{
+  "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+  "verifyingPaymaster": "0x3F7B4e99f0169eA4Fea6a83Ec8f686CdeB48e678",
+  "verifyingSigner": "0x6D21167d874C842386e8c484519B5ddBBaB87b43",
+  "network": "xlayer-testnet",
+  "chainId": 1952
+}

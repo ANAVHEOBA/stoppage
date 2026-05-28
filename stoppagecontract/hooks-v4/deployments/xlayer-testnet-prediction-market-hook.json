@@ -1,0 +1,9 @@
+{
+  "network": "xlayer-testnet",
+  "deployer": "0x6D21167d874C842386e8c484519B5ddBBaB87b43",
+  "poolManager": "0x2c5c4B60eb51163876F79D34ED75daAF95660D88",
+  "marketFactory": "0x17894a080EdD17065b92CD39555065127Cc7562f",
+  "predictionPriceBook": "0x12BebfFeCa321E0E7b44eA9244F4889ebe51191a",
+  "hookCreate2Factory": "0x3a9E01973dEbe3dc242b02610bb732e497cD5b31",
+  "predictionMarketHook": "0x87d74AfEd7c08e288e3f71BF7C917c8b684908C0"
+}

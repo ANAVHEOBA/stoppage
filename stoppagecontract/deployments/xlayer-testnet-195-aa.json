@@ -1,0 +1,8 @@
+{
+  "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+  "simpleAccountFactory": "0xc03ea6C3e7Da701d50780d0b5961C2a5a76169C0",
+  "verifyingPaymaster": "0xE4c5277563E49750876DAEE1e27698003e854e91",
+  "verifyingSigner": "0x6D21167d874C842386e8c484519B5ddBBaB87b43",
+  "network": "xlayer-testnet-195",
+  "chainId": 195
+}
