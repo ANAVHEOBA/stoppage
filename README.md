@@ -1,446 +1,315 @@
-# ⚽ Stoppage - FIFA World Cup 2026 Prediction Market
+# Stoppage
 
-> **Built for X Layer Build X Hackathon** | May 19-28, 2026
+**A World Cup-native prediction market on X Layer that feels like a Web2 consumer app, but settles on-chain.**
 
-A fully-functional decentralized prediction market platform built on X Layer (OKX's Layer 2), designed to capture and convert FIFA World Cup 2026 fan attention into real on-chain transactions.
+Stoppage is built for the **OKX X Layer Build X Hackathon** around the **FIFA World Cup 2026** theme. The core bet is simple:
 
-## 🏆 Project Overview
+> billions of fans understand football, but most of them do **not** want to manage wallets, gas, bridges, or complex crypto flows.
 
-**Stoppage** is a comprehensive prediction market platform that allows users to bet on FIFA World Cup 2026 matches using blockchain technology. The platform features:
+Stoppage turns that friction into product advantage. Users can sign in, get a managed smart account, trade sports markets, and interact with on-chain liquidity on X Layer with a much lower onboarding burden than a typical crypto-first product.
 
-- **104 World Cup Fixtures** - Complete coverage from group stage through finals
-- **Multiple Market Types** - Match results, total goals, both teams to score, and more
-- **Real-time Trading** - AMM-based and orderbook exchange mechanisms
-- **Account Abstraction** - Gasless transactions via ERC-4337
-- **Uniswap V4 Integration** - Advanced liquidity management with custom hooks
-- **Admin Dashboard** - Full market creation and management interface
+## Live Links
 
-## 🎯 Hackathon Alignment
+- **Live demo:** [stoppagefrontend.vercel.app](https://stoppagefrontend.vercel.app)
+- **X / Twitter:** [@stoppagex](https://x.com/stoppagex)
+- **Repository:** [ANAVHEOBA/stoppage](https://github.com/ANAVHEOBA/stoppage)
 
-### Theme: FIFA World Cup 2026
-✅ **Fully World Cup-focused** - All 104 published fixtures from the 2026 tournament  
-✅ **Real-time market data** - Automated price syncing and market resolution  
-✅ **Fan engagement** - Convert billions of viewers into active traders
+## Why This Project Stands Out
 
-### Technical Requirements
-✅ **Built on X Layer** - All smart contracts deployed to X Layer testnet (Chain ID: 1952)  
-✅ **Active Twitter/X Account** - [@YourProjectHandle] (Update with your handle)  
-✅ **Substantial Development** - Complete full-stack implementation during hackathon period
+This is not just "a prediction market for football."
 
-### Innovation Categories
-- ✅ **Prediction Markets** - Core functionality
-- ✅ **Trading** - AMM + Orderbook hybrid exchange
-- ✅ **Social** - Comment system and market discussions
-- ✅ **NFTs** - Conditional tokens as tradeable outcome shares
+This is a **consumer-grade sports trading app** with:
 
-## 🏗️ Architecture
+- **World Cup-specific market structure**
+  One match card contains multiple markets like `Home / Draw / Away`, `Either Team to Win`, `Both Teams to Score`, and `Over 1.5 / 2.5 / 3.5 Goals`.
+- **Web2-style onboarding**
+  Users can authenticate and interact without needing to arrive as advanced wallet users.
+- **Gasless UX via account abstraction**
+  The app uses **ERC-4337 smart accounts** and paymaster infrastructure so users do not need to manually handle gas for the core experience.
+- **Real on-chain settlement on X Layer**
+  The easy UX is not fake custody theater. Market creation, liquidity, pricing, and trading are wired into deployed contracts on **X Layer testnet**.
+- **Operational tooling, not just a trader UI**
+  There is a dedicated admin product for event creation, market generation, pricing, image updates, liquidity bootstrap, and batch sports operations.
 
-### Tech Stack
+The product thesis is:
 
-**Frontend** (SolidJS)
-- SolidStart 2.0 - Modern reactive framework
-- TypeScript - Type-safe development
-- Vite - Fast build tooling
+> **make prediction markets feel mainstream enough for football fans, while keeping the market engine on-chain.**
 
-**Backend** (Rust)
-- Axum - High-performance web framework
-- SQLx - Type-safe PostgreSQL queries
-- Ethers-rs - Ethereum/X Layer blockchain interaction
-- JWT authentication with Google OAuth
+That is the strongest reason this project fits the hackathon well.
 
-**Smart Contracts** (Solidity)
-- Foundry - Development framework
-- Uniswap V4 - Liquidity pools with custom hooks
-- ERC-4337 - Account abstraction for gasless UX
-- Conditional Tokens - Outcome share tokenization
+## The Key Angle For Judges
 
-**Blockchain**
-- X Layer Testnet (Chain ID: 1952)
-- Alchemy RPC endpoints
-- Account Abstraction bundler
+Many World Cup-themed crypto apps can look interesting but still fail the real user funnel.
 
-## 📦 Project Structure
+Stoppage attacks the hard part:
 
-```
+- how to get a normal sports user into an on-chain market
+- how to remove wallet/gas friction
+- how to package many relevant markets under a single match event
+- how to operate a large sports calendar quickly enough to matter during a real tournament
+
+In one sentence:
+
+**Stoppage gives X Layer a Polymarket-style sports surface with better mainstream onboarding and admin tooling designed for tournament-scale market operations.**
+
+## What Is Built
+
+### 1. Public trading product
+
+- event discovery and market browsing
+- market detail pages
+- buy / sell flows
+- liquidity, quote, orderbook, and recent trade views
+- authenticated positions and portfolio views
+- comment threads and related market views
+
+### 2. Admin operations product
+
+- create match events with structured sports metadata
+- generate catalog-driven child markets in one request
+- update matchup status, scores, and team imagery
+- publish event shells and child markets
+- set prices and bootstrap liquidity
+- batch-operate markets across a sports event
+
+### 3. Rust backend
+
+- public market APIs
+- authenticated user APIs
+- admin APIs
+- pricing and liquidity services
+- trading services
+- portfolio and order history
+- account abstraction integration
+- image upload flow for sports matchup assets
+
+### 4. Solidity contract system
+
+- market factory
+- AMM exchange
+- orderbook exchange
+- liquidity manager
+- redemption flow
+- negative-risk adapter
+- outcome token vault
+- prediction price book
+- ERC-4337 smart account and paymaster support
+- Uniswap v4-oriented wiring for advanced market infra
+
+## Why The UX Matters
+
+This is the most important product point in the repo.
+
+Most football fans do not want to:
+
+- install a wallet before understanding the product
+- bridge funds before seeing a market
+- learn gas mechanics before placing a trade
+- think about signatures, approvals, and chain UX on first use
+
+Stoppage reduces that friction with:
+
+- **Google / wallet auth paths**
+- **managed smart accounts**
+- **sponsored transaction flow**
+- **consumer-style sports market cards**
+
+That means the product is not only "deployed on X Layer." It is designed to **convert attention into actual on-chain interactions**.
+
+For this hackathon, that is a major strategic advantage.
+
+## World Cup Focus
+
+Stoppage is built specifically around the **2026 FIFA World Cup** format.
+
+- match-event architecture is sports-specific
+- market templates are sports-specific
+- admin tooling is sports-specific
+- imagery and matchup metadata are sports-specific
+- the tournament fixture data model covers the full **104-match** World Cup structure
+
+For testnet operations and demo flow, the platform prioritizes **group-stage match creation and market loading**, while supporting the full tournament schedule structure.
+
+## Hybrid Market Design
+
+The project supports a stronger market design than a flat yes/no prediction app:
+
+- **AMM-style liquidity** for immediate participation
+- **orderbook settlement paths** for more advanced price discovery
+- **sports event bundles** so one fixture can host many related markets
+- **negative-risk infrastructure** for grouped event logic
+
+This matters because sports users do not think in isolated binary prompts. They think in **match cards** and **market menus**.
+
+## On-Chain Footprint On X Layer
+
+Contracts are deployed on **X Layer testnet (Chain ID 1952)**.
+
+Deployment manifest:
+
+- [`stoppagecontract/deployments/xlayer-testnet-full.json`](./stoppagecontract/deployments/xlayer-testnet-full.json)
+
+Important deployed components include:
+
+- `MarketFactory`
+- `LiquidityManager`
+- `Exchange`
+- `OrderbookExchange`
+- `Redemption`
+- `NegRiskAdapter`
+- `PredictionPriceBook`
+- `OutcomeTokenVault`
+- `PredictionMarketHook`
+- `SimpleAccountFactory`
+- `VerifyingPaymaster`
+
+That deployment file provides the exact contract addresses used by the system.
+
+## Repository Structure
+
+```text
 .
-├── stoppageadminfrontend/     # SolidJS frontend application
-│   ├── src/
-│   │   ├── components/        # UI components (Admin, Markets, Auth)
-│   │   ├── routes/            # Page routes
-│   │   └── lib/               # API clients, hooks, utilities
-│   └── public/                # Static assets
-│
-├── stoppagebackend/           # Rust backend API
-│   ├── src/
-│   │   ├── module/            # Feature modules (auth, market, order, etc.)
-│   │   ├── service/           # Business logic (trading, liquidity, AA)
-│   │   └── config/            # Configuration and environment
-│   ├── migrations/            # Database schema migrations
-│   └── fixtures/              # World Cup 2026 match data
-│
-└── stoppagecontract/          # Solidity smart contracts
-    ├── src/
-    │   ├── market/            # Market factory and management
-    │   ├── exchange/          # Trading engines (AMM + Orderbook)
-    │   ├── liquidity/         # Liquidity provision
-    │   ├── negrisk/           # Negative risk adapter
-    │   ├── paymaster/         # ERC-4337 paymaster
-    │   └── v4/                # Uniswap V4 hooks
-    ├── deploy/                # Deployment scripts
-    ├── deployments/           # Deployed contract addresses
-    └── test/                  # Contract test suites
+├── stoppagefrontend/        Public trading frontend
+├── stoppageadminfrontend/   Admin operations frontend
+├── stoppagebackend/         Rust API, trading, liquidity, auth, portfolio, admin services
+└── stoppagecontract/        Solidity contracts, tests, deploy scripts, deployment manifests
 ```
 
-## 🚀 Deployed Contracts (X Layer Testnet)
+### Public frontend
 
-| Contract | Address |
-|----------|---------|
-| **Core Contracts** | |
-| USDC (Mock) | `0x79Ef818716D0355Ccef64506234053B503fF96b0` |
-| Conditional Tokens | `0x7C38ec2d5516384Ba6F3705bb158095FdB383b96` |
-| Market Factory | `0x17894a080EdD17065b92CD39555065127Cc7562f` |
-| Liquidity Manager | `0x51af2a57941D3369f5ed758CcE4d8AC796112fbc` |
-| Exchange (AMM) | `0xa9EA13d0b8e4C9aBf87e7FAA713462791EBD5C46` |
-| Orderbook Exchange | `0x525783d9f283FA94Cf9f36A66ACDb2d8fBD9eA6b` |
-| Redemption | `0x92727bf64Df512EFD4234FC17E127aFA3C3F1370` |
-| Neg Risk Adapter | `0xDA2F1e9d892aA19FA5FDAdC316D4dF1bA2783Bff` |
-| **Uniswap V4 Infrastructure** | |
-| Pool Manager | `0x2c5c4B60eb51163876F79D34ED75daAF95660D88` |
-| Position Manager | `0x62983D98BC86E5Bc9fA572AFDa268FB559e826E4` |
-| Swap Router | `0x7E54c61dCf6E9DC038AFC55f0AEeb9023eB6109d` |
-| Permit2 | `0x3191Fc1E303EF4e12a7DE5f5d2e8d53A0660c5b9` |
-| **Custom Hooks** | |
-| Prediction Market Hook | `0x87d74AfEd7c08e288e3f71BF7C917c8b684908C0` |
-| Hook Factory | `0x3a9E01973dEbe3dc242b02610bb732e497cD5b31` |
-| **Account Abstraction** | |
-| Entry Point (v0.7) | `0x0000000071727De22E5E9d8BAf0edAc6f37da032` |
-| Simple Account Factory | `0xc03ea6C3e7Da701d50780d0b5961C2a5a76169C0` |
-| Verifying Paymaster | `0x3F7B4e99f0169eA4Fea6a83Ec8f686CdeB48e678` |
+The public app includes:
 
-**Chain ID:** 1952  
-**RPC URL:** `https://testrpc.xlayer.tech/terigon`  
-**Explorer:** [X Layer Testnet Explorer](https://www.okx.com/explorer/xlayer-test)
+- market browsing
+- event pages
+- market detail views
+- orderbook / trade / liquidity panels
+- authenticated portfolio views
 
-## ✨ Key Features
+### Admin frontend
 
-### 1. Comprehensive Market Coverage
-- **104 FIFA World Cup 2026 matches** pre-configured
-- Group stage through finals
-- Multiple market types per match:
-  - 3-way match result (Home/Draw/Away)
-  - Either team to win (no draw)
-  - Both teams to score (Yes/No)
-  - Total goals over/under (1.5, 2.5, 3.5)
+The admin app includes:
 
-### 2. Hybrid Trading System
-- **AMM Exchange** - Automated market maker for instant liquidity
-- **Orderbook Exchange** - Limit orders for advanced traders
-- **Uniswap V4 Pools** - Deep liquidity with custom prediction market hooks
-- Real-time price synchronization
-
-### 3. Account Abstraction (ERC-4337)
-- Gasless transactions for users
-- Backend-managed smart contract wallets
-- Verifying paymaster for sponsored operations
-- Seamless onboarding without crypto knowledge
-
-### 4. Admin Dashboard
-- Market creation and management
-- Event scheduling and resolution
-- Liquidity provision tools
-- User wallet management
-- Faucet for testnet USDC
-
-### 5. Automated Market Operations
-- **Auto-creation** - Markets created from fixture data
-- **Price syncing** - Regular on-chain price updates
-- **Auto-resolution** - Automatic settlement based on match results
-- **Orderbook matching** - Background order fill processing
-
-### 6. Advanced Smart Contract Features
-- **Conditional Tokens** - ERC-1155 outcome shares
-- **Negative Risk Markets** - Efficient binary outcome markets
-- **Outcome Token Vault** - Secure token custody
-- **Prediction Price Book** - On-chain price oracle
-- **Custom Uniswap V4 Hooks** - Specialized AMM behavior
-
-## 🛠️ Setup & Installation
-
-### Prerequisites
-- Node.js 22+
-- Rust 1.75+
-- PostgreSQL 14+
-- Foundry (for smart contracts)
-- Alchemy API key (for X Layer RPC)
-
-### 1. Clone Repository
-```bash
-git clone <your-repo-url>
-cd <project-directory>
-```
-
-### 2. Smart Contracts Setup
-```bash
-cd stoppagecontract
-cp .env.example .env
-# Edit .env with your private key and RPC URL
-
-# Install dependencies
-forge install
-
-# Run tests
-forge test
-
-# Deploy (already deployed to testnet)
-forge script script/DeployXLayerCore.s.sol --rpc-url xlayer-testnet --broadcast
-```
-
-### 3. Backend Setup
-```bash
-cd stoppagebackend
-cp .env.example .env
-# Edit .env with database URL and contract addresses
-
-# Run migrations
-sqlx migrate run
-
-# Start server
-cargo run --release
-```
-
-### 4. Frontend Setup
-```bash
-cd stoppageadminfrontend
-cp .env.example .env
-# Edit .env with backend API URL
-
-# Install dependencies
-npm install
-
-# Start dev server
-npm run dev
-```
-
-## 📊 Database Schema
-
-The platform uses PostgreSQL with comprehensive schema for:
-- **Users & Authentication** - Google OAuth, JWT sessions, wallet connections
-- **Markets & Events** - Event metadata, market configurations, outcomes
-- **Trading** - Orders, fills, trade history, price snapshots
-- **Liquidity** - Pool positions, liquidity provision tracking
-- **Account Abstraction** - Smart wallet accounts, encrypted keys
-- **Comments** - Market discussion threads
-
-See `stoppagebackend/migrations/` for full schema.
-
-## 🎮 How It Works
-
-### For Users
-1. **Connect** - Sign in with Google or connect wallet
-2. **Browse** - Explore World Cup 2026 match markets
-3. **Trade** - Buy/sell outcome shares with USDC
-4. **Earn** - Redeem winning shares after match resolution
-
-### For Admins
-1. **Create Events** - Set up matches with metadata
-2. **Configure Markets** - Define outcome types and parameters
-3. **Provide Liquidity** - Seed initial market liquidity
-4. **Resolve Markets** - Submit official match results
-5. **Monitor** - Track trading activity and system health
-
-### Technical Flow
-```
-User Action → Frontend → Backend API → Smart Contracts → X Layer
-                ↓           ↓              ↓
-            Auth/Session  Business Logic  On-chain State
-                ↓           ↓              ↓
-            Database ← Price Sync ← Blockchain Events
-```
-
-## 🧪 Testing
-
-### Smart Contracts
-```bash
-cd stoppagecontract
-forge test -vvv
-```
-
-Test coverage includes:
-- Market creation and lifecycle
-- Trading mechanics (AMM + Orderbook)
-- Liquidity provision and removal
-- Negative risk adapter
-- Outcome token vault
-- Price book oracle
-- Protocol security hardening
+- sports match bundle creation
+- market template selection
+- image upload and matchup updates
+- price setting
+- market and event liquidity bootstrap
+- resolution and operations workflows
 
 ### Backend
-```bash
-cd stoppagebackend
-cargo test
-```
 
-### Frontend
-```bash
-cd stoppageadminfrontend
-npm test
-```
+The backend exposes:
 
-## 📈 Market Data
+- public browsing routes
+- authenticated trading and portfolio routes
+- admin sports event and market routes
+- liquidity and order services
+- account abstraction support
 
-### Fixture Data Source
-- **104 matches** from official FIFA World Cup 2026 schedule
-- Group stage: 48 matches (12 groups × 4 teams)
-- Knockout stage: 56 matches (Round of 32 through Final)
-- Team rankings from FIFA.com (as of May 28, 2026)
+Relevant code entry points:
 
-### Market Templates
-- **3-way result** - Home/Draw/Away
-- **Either team to win** - No draw option
-- **Both teams to score** - Yes/No
-- **Total goals over** - 1.5, 2.5, 3.5 lines
+- [`stoppagebackend/src/module/market/route.rs`](./stoppagebackend/src/module/market/route.rs)
+- [`stoppagebackend/src/module/order/route.rs`](./stoppagebackend/src/module/order/route.rs)
+- [`stoppagebackend/src/module/admin/route.rs`](./stoppagebackend/src/module/admin/route.rs)
 
-## 🔐 Security Features
+### Contracts
 
-- **Role-based access control** - Admin-only operations
-- **JWT authentication** - Secure session management
-- **Encrypted wallet keys** - AES-GCM encryption for managed wallets
-- **Input validation** - Comprehensive request validation
-- **Rate limiting** - API abuse prevention
-- **CORS protection** - Restricted origins
-- **SQL injection prevention** - Parameterized queries
-- **Smart contract auditing** - Comprehensive test coverage
+Relevant contract and deployment references:
 
-## 🌐 API Endpoints
+- [`stoppagecontract/src/market/MarketFactory.sol`](./stoppagecontract/src/market/MarketFactory.sol)
+- [`stoppagecontract/src/exchange/ExchangeV2.sol`](./stoppagecontract/src/exchange/ExchangeV2.sol)
+- [`stoppagecontract/src/liquidity/LiquidityManager.sol`](./stoppagecontract/src/liquidity/LiquidityManager.sol)
+- [`stoppagecontract/src/negrisk/NegRiskAdapter.sol`](./stoppagecontract/src/negrisk/NegRiskAdapter.sol)
+- [`stoppagecontract/src/v4/PredictionPriceBook.sol`](./stoppagecontract/src/v4/PredictionPriceBook.sol)
+- [`stoppagecontract/src/v4/OutcomeTokenVault.sol`](./stoppagecontract/src/v4/OutcomeTokenVault.sol)
+- [`stoppagecontract/V4_WIRING.md`](./stoppagecontract/V4_WIRING.md)
 
-### Public Endpoints
-- `GET /api/events` - List all events
-- `GET /api/events/:id` - Event details
-- `GET /api/markets` - List markets
-- `GET /api/markets/:id` - Market details with prices
-- `GET /api/categories` - Browse by category
+## What Judges Can Verify Quickly
 
-### Admin Endpoints (Authenticated)
-- `POST /admin/events` - Create event
-- `POST /admin/events/matches` - Bulk create from fixtures
-- `POST /admin/markets` - Create market
-- `PUT /admin/markets/:id/status` - Update market status
-- `POST /admin/markets/:id/resolve` - Resolve market
-- `POST /admin/liquidity` - Add liquidity
-- `POST /admin/faucet` - Mint testnet USDC
+### Product completeness
 
-### Trading Endpoints
-- `POST /api/orders` - Place order
-- `GET /api/orders/:id` - Order status
-- `POST /api/trades` - Execute trade
-- `GET /api/markets/:id/orderbook` - Current orderbook
+- public frontend repo exists
+- admin frontend repo exists
+- backend repo exists
+- contract repo exists
 
-## 🎯 Innovation Highlights
+### X Layer deployment
 
-### 1. **Hybrid Exchange Model**
-Combines AMM instant liquidity with orderbook limit orders, giving users flexibility in trading strategies.
+- deployed contract addresses are committed in the repo
+- X Layer chain ID and infra are wired in the deployment manifest
 
-### 2. **Uniswap V4 Integration**
-First prediction market to leverage Uniswap V4's hook system for specialized AMM behavior on X Layer.
+### Sports-specific product depth
 
-### 3. **Account Abstraction UX**
-Gasless transactions via ERC-4337 remove friction for mainstream users unfamiliar with crypto.
+- sports event bundles exist
+- matchup metadata exists
+- fixed market templates exist
+- liquidity bootstrap flows exist
+- portfolio and trading flows exist
 
-### 4. **Automated Market Lifecycle**
-Background workers handle market creation, price updates, and resolution without manual intervention.
+### Consumer onboarding thesis
 
-### 5. **Comprehensive World Cup Coverage**
-All 104 matches pre-configured with realistic market types based on soccer betting patterns.
+- account abstraction and paymaster infra exist in contracts
+- backend integrates wallet/account logic
+- product flow is built to reduce wallet/gas friction
 
-### 6. **Production-Ready Architecture**
-Full-stack implementation with proper separation of concerns, testing, and deployment infrastructure.
+## Hackathon Alignment
 
-## 📱 Demo Video
+### Innovation
 
-[Link to demo video] (1-3 minutes recommended)
+Stoppage is differentiated not because "prediction markets" are new, but because it combines:
 
-**Video highlights:**
-- Platform walkthrough
-- Market browsing and trading
-- Admin dashboard features
-- On-chain transaction verification
-- Account abstraction in action
+- sports-native event bundling
+- hybrid exchange structure
+- gasless onboarding
+- account abstraction
+- admin operations for tournament-scale market creation
 
-## 🔗 Links
+### Potential market value
 
-- **Live Demo:** [URL if deployed]
-- **Twitter/X:** [@YourHandle]
-- **GitHub:** [This repository]
-- **X Layer Explorer:** [Contract verification links]
-- **Documentation:** [Additional docs if any]
+The project is directly aligned with the World Cup attention cycle:
 
-## 🏅 Hackathon Scoring Criteria
+- people already understand the market types
+- sports markets are naturally event-driven
+- football viewership is global
+- removing wallet friction makes on-chain trading more reachable
 
-### Innovation (High)
-- ✅ Hybrid AMM + Orderbook exchange
-- ✅ Uniswap V4 custom hooks for prediction markets
-- ✅ Account abstraction for gasless UX
-- ✅ Automated market lifecycle management
+### Completion
 
-### Market Potential (High)
-- ✅ Targets billions of World Cup viewers
-- ✅ Converts fan attention to on-chain transactions
-- ✅ Scalable to other sports and events
-- ✅ Real utility beyond hackathon
+This is a multi-repo build with:
 
-### Completeness (Very High)
-- ✅ Full-stack implementation (frontend + backend + contracts)
-- ✅ All 104 World Cup matches configured
-- ✅ Deployed and functional on X Layer testnet
-- ✅ Admin tools for ongoing management
-- ✅ Comprehensive testing
-- ✅ Production-ready code quality
+- contracts deployed on X Layer testnet
+- backend services wired
+- public frontend implemented
+- admin frontend implemented
+- sports event operations implemented
 
-### On-Chain Verifiability (High)
-- ✅ All contracts deployed and verified
-- ✅ Transaction history on X Layer explorer
-- ✅ Market creation and trading events
-- ✅ Liquidity provision records
+### Demo bonus
 
-## 🚧 Future Roadmap
+The submission includes:
 
-### Phase 1 (Post-Hackathon)
-- [ ] Mainnet deployment on X Layer
-- [ ] Mobile-responsive UI improvements
-- [ ] Social features (user profiles, leaderboards)
-- [ ] Advanced charting and analytics
+- a live public demo: [stoppagefrontend.vercel.app](https://stoppagefrontend.vercel.app)
+- a demo video shared from the project X account
+- an active X/Twitter account: [@stoppagex](https://x.com/stoppagex)
 
-### Phase 2
-- [ ] Live match data integration
-- [ ] In-play betting markets
-- [ ] NFT collectibles for winning predictions
-- [ ] Referral and rewards program
+## Important Notes
 
-### Phase 3
-- [ ] Multi-sport expansion
-- [ ] DAO governance for market creation
-- [ ] Cross-chain bridge to other L2s
-- [ ] Professional trader tools and APIs
+- This repo is optimized for **hackathon demonstration and testnet verification**.
+- The strongest current product proof is the **end-to-end World Cup sports market workflow**, not a generic framework claim.
+- The README intentionally avoids claiming a fully polished mainnet consumer launch. The value here is a working, testnet-verifiable system with strong product direction and substantial implementation depth.
 
-## 👥 Team
+## Bottom Line
 
-[Your team information]
+If the hackathon is looking for projects that can turn World Cup attention into **real X Layer transactions**, Stoppage makes a strong case because it solves both sides of the problem:
 
-## 📄 License
+- **market infrastructure**
+- **mainstream user onboarding**
 
-[Your license choice]
+That combination is the heart of the project:
 
-## 🙏 Acknowledgments
+**Web2-feeling UX on top of real on-chain sports markets on X Layer.**
 
-- **OKX & X Layer** - For hosting the hackathon and providing infrastructure
-- **Uniswap** - For V4 hooks framework
-- **Alchemy** - For reliable RPC endpoints
-- **FIFA** - For World Cup 2026 fixture data
-- **OpenZeppelin** - For secure contract libraries
+## Submission Shortlinks
 
----
-
-**Built with ⚽ for X Layer Build X Hackathon**  
-**May 19-28, 2026**
-
-*Turn fan passion into on-chain action.*
+- **Demo:** [https://stoppagefrontend.vercel.app](https://stoppagefrontend.vercel.app)
+- **X account:** [https://x.com/stoppagex](https://x.com/stoppagex)
+- **Contracts deployment manifest:** [stoppagecontract/deployments/xlayer-testnet-full.json](./stoppagecontract/deployments/xlayer-testnet-full.json)
